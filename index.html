@@ -30,8 +30,8 @@ a{color:inherit;text-underline-offset:3px}button{font:inherit;color:inherit;curs
 @keyframes hang{0%{transform:translateY(-34%) rotate(-10deg);opacity:0}22%{transform:rotate(-16deg);opacity:1}42%{transform:rotate(12deg)}60%{transform:rotate(-7deg)}77%{transform:rotate(4deg)}90%{transform:rotate(-1.5deg)}to{transform:none}}
 @keyframes slip{0%{transform:none;opacity:1}25%{transform:rotate(calc(var(--tilt,27deg)*1.5))}45%{transform:rotate(calc(var(--tilt,27deg)*.65))}65%{transform:rotate(calc(var(--tilt,27deg)*1.2))}83%{transform:rotate(calc(var(--tilt,27deg)*.9))}to{transform:rotate(var(--tilt,27deg))}}
 @keyframes fall{0%{transform:none;opacity:1}22%{transform:translateY(-3%) rotate(-7deg);opacity:1}80%{opacity:1}to{transform:translateY(135%) rotate(34deg);opacity:0}}
-.k p{font-weight:600;font-size:18px;line-height:1.28;min-height:5.2em;position:relative}
-.pick{display:grid;grid-template-columns:1fr 1.25fr 1fr;background:#ffffff26;border-radius:99px;padding:3px;margin-top:8px;position:relative}
+.k p{font-weight:600;font-size:18px;line-height:1.28;min-height:4.6em;padding-bottom:12px;position:relative}
+.pick{display:grid;grid-template-columns:1fr 1.25fr 1fr;background:#ffffff26;border-radius:99px;padding:3px;margin-top:auto;position:relative}
 .pick button{border:0;background:none;border-radius:99px;min-height:44px;padding:0 2px;font-weight:600;font-size:16px}.pick button:hover{background:#ffffff1f}.pick [aria-pressed=true],.pick [aria-pressed=true]:hover{background:#fff;color:#07281e}
 .sum{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between;margin-top:clamp(16px,2.6vh,26px);background:var(--deep);border-radius:22px;padding:16px 18px 16px 26px}
 .sum b{font:700 clamp(23px,2.3vw,31px)/1.1 Gabarito,Arial,sans-serif}
@@ -40,7 +40,7 @@ a{color:inherit;text-underline-offset:3px}button{font:inherit;color:inherit;curs
 /* Fixes */
 .fix{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
 .num{font:700 clamp(110px,15vw,210px)/.8 Gabarito,Arial,sans-serif;letter-spacing:-.05em;color:var(--green);margin-top:6px}:root[data-theme=dark] .num{color:#4fd09f}
-.num{white-space:nowrap}.num small{font-size:.29em;letter-spacing:-.02em;color:var(--ink);margin-left:.35em}
+.num{white-space:nowrap}.num small{font-size:.29em;letter-spacing:-.02em;color:var(--ink);margin-left:-.3em}
 #fixes li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:22px;align-items:center;padding:18px 0;border-top:2px solid var(--rule)}#fixes li:first-child{border:0;background:var(--yel);color:#07281e;border-radius:26px;padding:22px 26px 22px 18px;margin-bottom:12px}
 #fixes li:nth-child(2){border-top:0}.pic{height:120px;overflow:hidden;position:relative;border-radius:18px;background:var(--green)}.pic img{position:absolute;height:215%;max-width:none;left:50%;top:-52%;transform:translateX(-49%)}
 #fixes p{margin-top:5px}#fixes li:first-child h3{font-size:30px}#fixes li:first-child p{font-size:18px}
@@ -68,7 +68,7 @@ a{color:inherit;text-underline-offset:3px}button{font:inherit;color:inherit;curs
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,80px);margin-top:clamp(56px,7vw,96px)}.rows{margin-top:16px}.rows li{padding:13px 0;border-top:2px solid var(--rule)}
 footer{background:var(--deep);color:#fff}footer p{max-width:84ch;font-size:15px;color:#bfdacf;margin-top:16px}footer h2 a{text-decoration-thickness:3px;text-underline-offset:9px}
 @media(max-width:940px){.top{grid-template-columns:minmax(0,1fr)}.keys{grid-template-columns:minmax(0,1fr);gap:0}.keys .part{grid-column:auto;margin-top:18px;font-size:22px}.keys .part:first-child{margin-top:0}.p2{order:2}.k:nth-of-type(n){order:1}.keys .k.l{order:3}
-.k{display:grid;grid-template-columns:132px minmax(0,1fr);column-gap:18px;grid-template-rows:auto auto;align-content:center;min-height:190px}.peg{grid-row:1/3;height:190px;margin-top:8px}.peg img{margin-left:calc(190px*-.48)}.k p{min-height:0;align-self:end;font-size:19px}.pick{align-self:start;margin-top:12px;max-width:340px}
+.k{display:grid;grid-template-columns:132px minmax(0,1fr);column-gap:18px;grid-template-rows:auto auto;align-content:center;min-height:190px}.peg{grid-row:1/3;height:190px;margin-top:8px}.peg img{margin-left:calc(190px*-.48)}.k p{min-height:0;align-self:end;font-size:19px;padding-bottom:0}.pick{align-self:start;margin-top:12px;max-width:340px}
 .fix,.why,.flow{grid-template-columns:minmax(0,1fr)}.flow{gap:40px}.flow>div{max-width:560px}.log li{grid-template-columns:minmax(0,1fr);gap:6px;margin-bottom:12px}}
 @media(max-width:640px){.log h3{font-size:18px}.log div{padding-right:20px}.days,.two{grid-template-columns:minmax(0,1fr)}.k{--tilt:19deg;grid-template-columns:112px minmax(0,1fr);column-gap:12px}.peg{left:7px}#fixes li{grid-template-columns:80px minmax(0,1fr);gap:16px}.pic{height:104px}#fixes li:first-child{padding:18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -82,7 +82,7 @@ footer{background:var(--deep);color:#fff}footer p{max-width:84ch;font-size:15px;
 </div></section>
 
 <section class="band" id="fix"><div class="in fix">
-<div><h2 id="fh"></h2><p class="num"><span id="n"></span><small>of 6 covered</small></p></div>
+<div><h2 id="fh"></h2><p class="num"><span id="n"></span> <small>of 6 covered</small></p></div>
 <ol id="fixes" aria-live="polite"></ol>
 </div></section>
 
