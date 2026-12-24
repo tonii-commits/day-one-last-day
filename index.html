@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Day one, last day</title>
+<meta name="claude:search" content="A one-minute check for people who hire and offboard staff. Six questions about laptops, logins and leaving hang keys on an illustrated key rack, then the page shows what to fix first. Below it is the marketing campaign around the check. Teal wall with brass keys.">
+<meta name="description" content="Six questions about how people start and leave at your company. An unofficial sample by Tonii Cruz.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1a1a);--ink:light-dark(#12302e,#eef5f3);--soft:light-dark(#54706d,#a5bdb9);--rule:light-dark(#d3dedc,#2c4240);--wall:#17605b;--deep:#0f4441;--brass:#f4b93a;--red:light-dark(#c63d1c,#ff8a68)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;font-weight:800;margin:0;text-wrap:balance}h1{font-size:clamp(33px,4.8vw,52px)}h2{font-size:clamp(25px,3vw,34px)}h3{font-size:19px}
+p{margin:0;max-width:66ch}a{color:inherit;text-underline-offset:3px}button,input,select{font:inherit;font-size:16px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1160px;margin:auto}:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.wall{background:var(--wall);color:#fff}.wall p{font-size:19px;margin-top:12px}.wall small{display:block;margin-top:12px;font-size:14px}
+#rack{display:block;width:100%;height:auto;margin-top:20px}#rack text{font:600 17px Figtree,"Segoe UI",sans-serif;fill:#fff;text-anchor:middle}
+.key{transform-box:fill-box;transform-origin:50% 0;transition:transform .35s}
+</style>
+<header class="band wall"><div class="in">
+<h1>Who still has a key?</h1>
+<p>Six quick questions about how people start and leave at your company. You'll see what to fix first.</p>
+<small>Unofficial sample by Tonii Cruz for a job application. Not made or approved by Treeline.</small>
+<svg id="rack" role="img" aria-label="A key rack with one key for each question"></svg>
+</div></header>
+<main>
+<style>
+.tool{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:32px 56px;align-items:start}
+.q{border-top:2px solid var(--rule);padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;align-items:center}
+.day{margin:0 0 10px}.day+.q{border-top:0;padding-top:0}.q~.day{margin-top:22px}
+.pick{display:flex;border:2px solid var(--rule);border-radius:10px;overflow:hidden}
+.pick button{min-height:44px;padding:0 13px;border:0;background:transparent;color:var(--ink);cursor:pointer}.pick button+button{border-left:2px solid var(--rule)}
+.pick button[aria-pressed=true]{background:var(--wall);color:#fff;font-weight:600}
+.more{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:16px;margin-top:22px;border-top:2px solid var(--rule);padding-top:18px}.more label{font-weight:600;display:grid;gap:6px;align-content:space-between}
+.more input,.more select{width:100%;min-height:46px;padding:0 12px;border:2px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink)}
+.res{position:sticky;top:20px}.res>b{display:block;font-size:clamp(40px,5vw,60px);line-height:1;font-weight:800}
+.res ol{margin:18px 0 0;padding:0;list-style:none}.res li{border-top:2px solid var(--rule);padding:14px 0}.res li:first-child{border-top:5px solid var(--red)}.res li p{margin-top:4px}
+.res em{font-style:normal;font-weight:600;color:var(--red)}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}.res{position:static}}
+@media(max-width:560px){.q{grid-template-columns:minmax(0,1fr)}.pick{justify-self:start}.more{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="in tool">
+<div id="form"></div>
+<div class="res" aria-live="polite"><b id="score"></b><p id="sum" style="margin-top:8px;font-size:19px"></p><ol id="fixes"></ol></div>
+</div></section>
+
+<style>
+.deep{background:var(--deep);color:#fff}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 44px;margin-top:24px}.why h3{color:var(--brass);margin-bottom:6px}
+.camp{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:32px 56px;margin-top:26px;align-items:start}
+.mail{border:2px solid var(--rule);border-radius:14px;padding:20px 22px}.mail p{white-space:pre-line;margin-top:12px}
+.btn{min-height:46px;padding:0 20px;border:0;border-radius:10px;background:var(--brass);color:#12302e;font-weight:800;cursor:pointer;margin-top:16px}
+dl{margin:12px 0 0}dl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;border-top:2px solid var(--rule);padding:12px 0}dt{color:var(--soft)}dd{margin:0;font-weight:600}
+.post{border-left:0;margin-top:14px}.log{list-style:none;margin:20px 0 0;padding:0}.log li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:4px 36px;border-top:2px solid var(--rule);padding:14px 0}
+.log li:last-child{border-top:5px solid var(--brass)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px;margin-top:36px}ul.plain{margin:10px 0 0;padding-left:20px}ul.plain li{margin:7px 0}
+@media(max-width:860px){.why,.camp,.two{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.log li{grid-template-columns:minmax(0,1fr)}dl div{grid-template-columns:96px minmax(0,1fr)}}
+</style>
+<section class="band deep"><div class="in">
+<h2>Why I'd start with the people team</h2>
+<div class="why">
+<div><h3>They feel it first</h3><p>When a new hire can't log in on day one, my guess is the first person they tell is the one who hired them.</p></div>
+<div><h3>They already like Treeline</h3><p>One of the customers <a href="https://www.treeline.ai/">quoted on your homepage</a> runs People, not IT.</p></div>
+<div><h3>It helps before it sells</h3><p>Every fix here can be started without buying anything. That's a good first impression for a service business.</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>What happens after someone finishes the check</h2>
+<p style="margin-top:10px">This changes with the answers above. It's a demo, so nothing is saved or sent.</p>
+<div class="camp">
+<div class="mail"><h3 id="subj"></h3><p id="mail"></p><button class="btn" id="copy" type="button">Copy email</button> <span id="copied" role="status"></span></div>
+<div><h3>What your team would see</h3><dl id="lead"></dl>
+<h3 style="margin-top:26px">The post that brings people in</h3><p class="post">Someone left your company last month. Can they still open the shared drive? Would you know, or would you have to go and check? Here are six questions that take a minute.</p></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+<h2>What I'd keep a record of</h2>
+<p style="margin-top:10px">The last line is the one that matters. The others show where people drop off. This hasn't launched, so there are no results yet.</p>
+<ol class="log">
+<li><h3>Opened the check</h3><p>Which post, search or event sent them</p></li>
+<li><h3>Finished all six</h3><p>If many people quit, the questions are too hard or too many</p></li>
+<li><h3>Asked for their email</h3><p>Shows the result was useful enough to keep</p></li>
+<li><h3>Replied to a person</h3><p>Which first line got the reply</p></li>
+<li><h3>Had a qualified conversation</h3><p>Someone Treeline can really help, and who wants the help</p></li>
+<li><h3>Became a client</h3><p>Tied back to the post, search or event that started it</p></li>
+</ol>
+<div class="two">
+<div><h3>How I'd run the first two weeks</h3><ul class="plain"><li>Show it to three current clients and fix whatever confuses them</li><li>Have an IT expert at Treeline check every fix</li><li>Post it, and send it to 50 companies that are hiring</li><li>Keep what gets replies and drop the rest</li></ul></div>
+<div><h3>What I don't know yet</h3><ul class="plain"><li>Which of these six problems clients mention most</li><li>Whether the people team or the founder makes the call</li><li>What it costs you today to get one good conversation</li></ul></div>
+</div>
+</div></section>
+</main>
+<footer class="band" style="border-top:2px solid var(--rule)"><div class="in"><p style="font-size:15px">Made by <a href="https://www.linkedin.com/in/toniicruz">Tonii Cruz</a> with Claude Code. The starting answers are an example. The fixes are general advice, and the order they come in is my own first guess. The four IT setups follow the groups on <a href="https://www.treeline.ai/">Treeline's homepage</a>, read December 23, 2026.</p></div></footer>
+
+<script src="rules.js"></script>
+<script>
+{
+const $ = (i) => document.getElementById(i);
+let state = { answers: { laptop: "yes", accounts: "partly", owner: "yes", off: "no", list: "no", back: "partly" }, hires: 12, setup: "someone" };
+const SAY = { yes: "Yes", partly: "Partly", no: "No" };
+const questions = (d) => CHECKS.filter((c) => c.day === d).map((c) => `<div class="q"><span id="l-${c.id}">${c.ask}</span><div class="pick" role="group" aria-labelledby="l-${c.id}">${Object.keys(SAY).map((v) => `<button type="button" data-q="${c.id}" data-v="${v}">${SAY[v]}</button>`).join("")}</div></div>`).join("");
+$("form").innerHTML = `<h2 class="day">When someone starts</h2>${questions("one")}<h2 class="day">When someone leaves</h2>${questions("last")}
+<div class="more"><label for="hires">People starting in the next 90 days<input id="hires" type="number" min="0" max="999" inputmode="numeric" value="12"></label>
+<label for="setup">Who handles IT today?<select id="setup">${Object.entries(SETUPS).map(([k, s]) => `<option value="${k}"${k === "someone" ? " selected" : ""}>${s.label}</option>`).join("")}</select></label></div>`;
+
+// The key rack. Yes = key hanging, partly = key hanging crooked, no = empty hook.
+function rack(rows) {
+  const svg = $("rack"), small = svg.clientWidth < 620, per = small ? 3 : 6, W = small ? 360 : 1000, step = W / per, rowH = small ? 190 : 210;
+  svg.setAttribute("viewBox", `0 0 ${W} ${rowH * (6 / per)}`);
+  const boards = Array.from({ length: 6 / per }, (_, i) => `<rect x="0" y="${i * rowH + 12}" width="${W}" height="42" rx="6" fill="#c98d4b"/><rect x="0" y="${i * rowH + 44}" width="${W}" height="10" rx="4" fill="#a66f35"/>`).join("");
+  svg.innerHTML = boards + rows.map((r, i) => {
+    const x = step * (i % per) + step / 2, y = Math.floor(i / per) * rowH, no = r.answer === "no", tilt = r.answer === "partly" ? 24 : 0;
+    const key = no ? `<path d="M${x} ${y + 60}v62" stroke="#0f4441" stroke-width="4" stroke-dasharray="6 7"/>`
+      : `<g class="key" style="transform:rotate(${tilt}deg)"><circle cx="${x}" cy="${y + 70}" r="17" fill="none" stroke="#f4b93a" stroke-width="10"/><path d="M${x} ${y + 88}v50M${x + 2} ${y + 116}h15M${x + 2} ${y + 133}h11" stroke="#f4b93a" stroke-width="10" fill="none"/><path d="M${x - 4} ${y + 92}v44" stroke="#ffe09a" stroke-width="3"/></g>`;
+    return `${key}<path d="M${x} ${y + 34}v22a8 8 0 0 0 14 4" fill="none" stroke="#e9efee" stroke-width="6" stroke-linecap="round"/><text x="${x}" y="${y + 174}">${r.key}</text>`;
+  }).join("");
+  svg.setAttribute("aria-label", "Key rack: " + rows.map((r) => `${r.key} ${SAY[r.answer].toLowerCase()}`).join(", "));
+}
+function draw() {
+  const r = check(state.answers, state.hires, state.setup), m = email(r);
+  rack(r.rows);
+  document.querySelectorAll("[data-q]").forEach((b) => b.setAttribute("aria-pressed", state.answers[b.dataset.q] === b.dataset.v));
+  $("score").textContent = `${r.covered} of 6 covered`;
+  const last = r.gaps.filter((g) => g.day === "last").length;
+  $("sum").textContent = !r.gaps.length ? "Nice. Try it on someone who left recently to be sure." : last ? "Start with the last day. That's where someone could still get in." : "Your last day is solid. The first day needs a little work.";
+  $("fixes").innerHTML = r.gaps.slice(0, 3).map((g, i) => `<li><h3>${i ? "" : "<em>Fix first:</em> "}${g.key}</h3><p>${g.fix}</p></li>`).join("");
+  $("subj").textContent = m.subject; $("mail").textContent = m.body;
+  $("lead").innerHTML = [["Setup", r.kind], ["Hiring", r.hires ? `${r.hires} in 90 days` : "Not right now"], ["Biggest gap", r.gaps[0]?.key || "None"], ["Priority", r.priority], ["Next step", r.next]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
+}
+$("form").onclick = (e) => { const b = e.target.closest("[data-q]"); if (b) { state.answers[b.dataset.q] = b.dataset.v; draw(); } };
+$("hires").oninput = (e) => { state.hires = Math.min(999, Number(e.target.value) || 0); draw(); };
+$("setup").onchange = (e) => { state.setup = e.target.value; draw(); };
+$("copy").onclick = async () => { const m = email(check(state.answers, state.hires, state.setup)); try { await navigator.clipboard.writeText(`${m.subject}\n\n${m.body}`); $("copied").textContent = "Copied."; } catch { $("copied").textContent = "Select the text to copy it."; } setTimeout(() => $("copied").textContent = "", 2500); };
+let size; const sizer = new ResizeObserver(() => { const s = $("rack").clientWidth < 620; if (s !== size) { size = s; draw(); } }); sizer.observe($("rack"));
+size = $("rack").clientWidth < 620; draw();
+}
+</script>
+</body></html>
